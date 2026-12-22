@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prem Annabhau Jadhao</title>
+<style>
+:root{--bg:#f3f6fb;--text:#14213d;--card:#fff;--accent:#2547d0;--on:#fff;color-scheme:light}
+.dark{--bg:#101a30;--text:#e8edf8;--card:#1a2744;--accent:#ffc857;--on:#14213d;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.6 system-ui,sans-serif}
+nav,section,footer{max-width:900px;margin:auto;padding:20px}
+nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+nav b{margin-right:auto}
+a{color:inherit}
+h1{font:700 clamp(2.5rem,8vw,5rem)/1.05 Georgia,serif;margin:50px 0 16px}
+h2{font:700 2rem Georgia,serif;margin-bottom:16px}
+button,.btn{background:var(--accent);color:var(--on);border:0;padding:10px 18px;border-radius:6px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{background:transparent;color:var(--text);border:1px solid var(--accent)}
+.filters button.active{background:var(--accent);color:var(--on)}
+.project{background:var(--card);border-left:6px solid var(--accent);padding:18px;margin-bottom:12px}
+.project[hidden]{display:none}
+form{display:grid;gap:12px;max-width:500px}
+input,textarea{font:inherit;padding:10px;border:1px solid #8893ad;border-radius:6px;background:var(--card);color:var(--text)}
+body{background:linear-gradient(160deg,#fff1f5,#eef0ff 45%,#e6fbf7) fixed}
+body.dark{background:linear-gradient(160deg,#1d1638,#101a30 60%,#0d2a30) fixed}
+:root{--accent:#7a3fd1}
+.dark{--accent:#ffc857}
+section:first-of-type{text-align:center;padding-bottom:40px}
+h2{border-bottom:4px solid var(--accent);display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.project{border:0;border-top:5px solid var(--accent);border-radius:14px;box-shadow:0 6px 18px #0000001a}
+.photo{display:block;max-width:100%;margin-top:16px;border-radius:16px}
+</style>
+</head>
+<body>
+<nav>
+  <b>REKHANIL</b>
+  <a href="#about">About</a>
+  <a href="#family">Family</a>
+  <a href="#home">Home</a>
+  <a href="#contact">Contact</a>
+  <button id="theme">Dark mode</button>
+</nav>
+
+<section>
+  <h1>Hi, I’m Prem Annabhau Jadhao.</h1>
+  <p>IT engineering student. Welcome to my first website!</p>
+  <p style="margin-top:20px"><a class="btn" href="#parents">Meet my parents</a></p>
+</section>
+
+<section id="about">
+  <h2>About me</h2>
+  <p>I’m a first-year B.Tech engineering student in the IT branch. This is my first website, and I’m excited to keep learning.</p>
+</section>
+
+<section id="family">
+  <h2>My family</h2>
+  <div class="grid">
+    <div class="project"><h3>👨‍🏫 My father</h3><p>A government high school teacher.</p></div>
+    <div class="project"><h3>🏡 My mother</h3><p>A housewife who takes care of our home.</p></div>
+    <div class="project"><h3>🩺 My two sisters</h3><p>Both are in the medical field.</p></div>
+    <div class="project"><h3>🐶 Our dog</h3><p>A really nice member of the family.</p></div>
+  </div>
+  <img class="photo" src="dog.jpg" alt="Our dog" onerror="this.remove()">
+</section>
+
+<section id="home">
+  <h2>My home</h2>
+  <p>The place where my family lives.</p>
+  <img class="photo" src="house.jpg" alt="My house" onerror="this.remove()">
+</section>
+
+<section id="parents">
+  <h2>My parents</h2>
+  <div class="project"><h3>Rekha Annabhau Jadhao</h3><p>My mother</p></div>
+  <div class="project"><h3>Annabhau Pundlik Jadhao</h3><p>My father</p></div>
+  <p>REKHANIL joins their names: <strong>Rekha</strong> and <strong>Annabhau</strong>.</p>
+  <!-- Photo appears only if you upload a file named parents.jpg -->
+  <img src="parents.jpg" alt="My parents, Rekha and Annabhau" style="max-width:100%;margin-top:16px;border-radius:8px" onerror="this.remove()">
+</section>
+
+<section id="contact">
+  <h2>Contact me</h2>
+  <form id="form">
+    <input id="name" placeholder="Your name" aria-label="Your name" required>
+    <textarea id="message" rows="5" placeholder="Your message" aria-label="Your message" required></textarea>
+    <button type="submit">Open email draft</button>
+  </form>
+</section>
+
+<footer>© <span id="year"></span> Prem Annabhau Jadhao</footer>
+
+<script>
+const MY_EMAIL = "prem792007@gmail.com";
+
+const theme = document.getElementById("theme");
+theme.onclick = () => {
+  const dark = document.body.classList.toggle("dark");
+  theme.textContent = dark ? "Light mode" : "Dark mode";
+};
+
+document.getElementById("form").onsubmit = e => {
+  e.preventDefault();
+  const name = document.getElementById("name").value;
+  const message = document.getElementById("message").value;
+  location.href = "mailto:" + MY_EMAIL +
+    "?subject=" + encodeURIComponent("Message from " + name) +
+    "&body=" + encodeURIComponent(message);
+};
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
