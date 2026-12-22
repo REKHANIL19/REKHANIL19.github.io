@@ -5,113 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prem Annabhau Jadhao</title>
 <style>
-:root{--bg:#f3f6fb;--text:#14213d;--card:#fff;--accent:#2547d0;--on:#fff;color-scheme:light}
-.dark{--bg:#101a30;--text:#e8edf8;--card:#1a2744;--accent:#ffc857;--on:#14213d;color-scheme:dark}
+:root{--bg:linear-gradient(160deg,#fff1f5,#eef0ff 45%,#e6fbf7);--text:#1d1b3a;--card:#fff;--a:#6d32c4;--on:#fff}
+.dark{--bg:linear-gradient(160deg,#1d1638,#101a30 60%,#0d2a30);--text:#eef;--card:#1c2747;--a:#ffc857;--on:#1d1b3a}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:17px/1.6 system-ui,sans-serif}
-nav,section,footer{max-width:900px;margin:auto;padding:20px}
-nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+body{background:var(--bg) fixed;color:var(--text);font:17px/1.6 system-ui,sans-serif}
+nav,section,footer{max-width:1000px;margin:auto;padding:24px 18px}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 nav b{margin-right:auto}
 a{color:inherit}
-h1{font:700 clamp(2.5rem,8vw,5rem)/1.05 Georgia,serif;margin:50px 0 16px}
-h2{font:700 2rem Georgia,serif;margin-bottom:16px}
-button,.btn{background:var(--accent);color:var(--on);border:0;padding:10px 18px;border-radius:6px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.filters button{background:transparent;color:var(--text);border:1px solid var(--accent)}
-.filters button.active{background:var(--accent);color:var(--on)}
-.project{background:var(--card);border-left:6px solid var(--accent);padding:18px;margin-bottom:12px}
-.project[hidden]{display:none}
-form{display:grid;gap:12px;max-width:500px}
-input,textarea{font:inherit;padding:10px;border:1px solid #8893ad;border-radius:6px;background:var(--card);color:var(--text)}
-body{background:linear-gradient(160deg,#fff1f5,#eef0ff 45%,#e6fbf7) fixed}
-body.dark{background:linear-gradient(160deg,#1d1638,#101a30 60%,#0d2a30) fixed}
-:root{--accent:#7a3fd1}
-.dark{--accent:#ffc857}
-section:first-of-type{text-align:center;padding-bottom:40px}
-h2{border-bottom:4px solid var(--accent);display:inline-block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.project{border:0;border-top:5px solid var(--accent);border-radius:14px;box-shadow:0 6px 18px #0000001a}
-.photo{display:block;max-width:100%;margin-top:16px;border-radius:16px}
+button{background:var(--a);color:var(--on);border:0;border-radius:20px;padding:8px 16px;font:inherit;cursor:pointer}
+h1{font:700 clamp(2rem,6vw,3.5rem)/1.2 Georgia,serif;margin-bottom:12px}
+h2{font:700 2rem Georgia,serif;margin-bottom:16px;border-bottom:4px solid var(--a);display:inline-block}
+.hero{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.hero div{flex:1 1 280px}
+.hero img{width:100%;max-width:340px;border-radius:200px 200px 18px 18px;border:6px solid var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+figure{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 18px #0002}
+figure img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block}
+.house img{aspect-ratio:4/3;object-position:center}
+figcaption{padding:12px;text-align:center}
+input,textarea{display:block;width:100%;max-width:500px;margin-bottom:12px;padding:10px;font:inherit;border:1px solid #889;border-radius:8px}
 </style>
 </head>
 <body>
-<nav>
-  <b>REKHANIL</b>
-  <a href="#about">About</a>
-  <a href="#family">Family</a>
-  <a href="#home">Home</a>
-  <a href="#contact">Contact</a>
-  <button id="theme">Dark mode</button>
-</nav>
+<nav><b>REKHANIL19</b>
+<a href="#family"><span data-mr="कुटुंब">Family</span></a><a href="#home"><span data-mr="घर">Home</span></a><a href="#contact"><span data-mr="संपर्क">Contact</span></a>
+<button id="lang">मराठी</button><button id="theme">◐</button></nav>
 
-<section>
-  <h1>Hi, I’m Prem Annabhau Jadhao.</h1>
-  <p>IT engineering student. Welcome to my first website!</p>
-  <p style="margin-top:20px"><a class="btn" href="#parents">Meet my parents</a></p>
-</section>
-
-<section id="about">
-  <h2>About me</h2>
-  <p>I’m a first-year B.Tech engineering student in the IT branch. This is my first website, and I’m excited to keep learning.</p>
+<section class="hero">
+<div><h1 data-mr="नमस्कार, मी प्रेम अण्णाभाऊ जाधव.">Hi, I’m Prem Annabhau Jadhao.</h1>
+<p data-mr="माझे वय १९ वर्षे आहे. मी आयटी शाखेत बी.टेक.च्या पहिल्या वर्षाला शिकत आहे. माझ्या पहिल्या वेबसाइटवर तुमचे स्वागत आहे!">I’m 19, a first-year B.Tech student in the IT branch. Welcome to my first website!</p></div>
+<div><img src="me.jpg" alt="Prem"></div>
 </section>
 
 <section id="family">
-  <h2>My family</h2>
-  <div class="grid">
-    <div class="project"><h3>👨‍🏫 My father</h3><p>A government high school teacher.</p></div>
-    <div class="project"><h3>🏡 My mother</h3><p>A housewife who takes care of our home.</p></div>
-    <div class="project"><h3>🩺 My two sisters</h3><p>Both are in the medical field.</p></div>
-    <div class="project"><h3>🐶 Our dog</h3><p>A really nice member of the family.</p></div>
-  </div>
-  <img class="photo" src="dog.jpg" alt="Our dog" onerror="this.remove()">
+<h2 data-mr="माझे आई-बाबा">My parents</h2>
+<p data-mr="रेखा आणि अण्णाभाऊ या त्यांच्या नावांवरून REKHANIL बनले आहे. १९ हे माझे वय आहे.">REKHANIL joins their names, Rekha and Annabhau. The 19 is my age.</p>
+<div class="grid">
+<figure><img src="father.jpg" alt="Annabhau Pundlik Jadhao" loading="lazy"><figcaption><b><span data-mr="अण्णाभाऊ पुंडलिक जाधव">Annabhau Pundlik Jadhao</span></b><br><span data-mr="माझे बाबा, सरकारी हायस्कूल शिक्षक">My father, a government high school teacher</span></figcaption></figure>
+<figure><img src="mother.jpg" alt="Rekha Annabhau Jadhao" loading="lazy"><figcaption><b><span data-mr="रेखा अण्णाभाऊ जाधव">Rekha Annabhau Jadhao</span></b><br><span data-mr="माझी आई, गृहिणी">My mother, a housewife</span></figcaption></figure>
+<figure><img src="parents.jpg" alt="Together" loading="lazy"><figcaption><b><span data-mr="दोघे एकत्र">Together</span></b><br><span data-mr="माझे आई-बाबा">My mum and dad</span></figcaption></figure>
+</div></section>
+
+<section>
+<h2 data-mr="माझ्या मोठ्या बहिणी">My elder sisters</h2>
+<div class="grid">
+<figure><img src="punam.jpg" alt="Punam" loading="lazy"><figcaption><b><span data-mr="पूनम">Punam</span></b><br><span data-mr="बी.एस्सी. नर्सिंग पूर्ण">Completed B.Sc. Nursing</span></figcaption></figure>
+<figure><img src="pallavi.jpg" alt="Pallavi" loading="lazy"><figcaption><b><span data-mr="पल्लवी">Pallavi</span></b><br><span data-mr="बी.ए.एम.एस. द्वितीय वर्ष">2nd year BAMS student</span></figcaption></figure>
+</div>
+<p style="margin-top:16px"><span data-mr="आमच्याकडे एक छान कुत्राही आहे. 🐶">We also have a really nice dog. 🐶</span></p>
 </section>
 
-<section id="home">
-  <h2>My home</h2>
-  <p>The place where my family lives.</p>
-  <img class="photo" src="house.jpg" alt="My house" onerror="this.remove()">
-</section>
-
-<section id="parents">
-  <h2>My parents</h2>
-  <div class="project"><h3>Rekha Annabhau Jadhao</h3><p>My mother</p></div>
-  <div class="project"><h3>Annabhau Pundlik Jadhao</h3><p>My father</p></div>
-  <p>REKHANIL joins their names: <strong>Rekha</strong> and <strong>Annabhau</strong>.</p>
-  <!-- Photo appears only if you upload a file named parents.jpg -->
-  <img src="parents.jpg" alt="My parents, Rekha and Annabhau" style="max-width:100%;margin-top:16px;border-radius:8px" onerror="this.remove()">
+<section id="home" class="house">
+<h2 data-mr="माझे घर, संविधान निवास">My home, Savidhan Nivas</h2>
+<div class="grid"><figure><img src="house1.jpg" alt="Savidhan Nivas" loading="lazy"></figure><figure><img src="house2.jpg" alt="Savidhan Nivas" loading="lazy"></figure><figure><img src="house3.jpg" alt="Savidhan Nivas" loading="lazy"></figure><figure><img src="house4.jpg" alt="Savidhan Nivas" loading="lazy"></figure></div>
 </section>
 
 <section id="contact">
-  <h2>Contact me</h2>
-  <form id="form">
-    <input id="name" placeholder="Your name" aria-label="Your name" required>
-    <textarea id="message" rows="5" placeholder="Your message" aria-label="Your message" required></textarea>
-    <button type="submit">Open email draft</button>
-  </form>
-</section>
-
-<footer>© <span id="year"></span> Prem Annabhau Jadhao</footer>
+<h2 data-mr="माझ्याशी संपर्क साधा">Contact me</h2>
+<form id="form">
+<input id="name" placeholder="Your name" data-ph="तुमचे नाव" required>
+<textarea id="message" rows="5" placeholder="Your message" data-ph="तुमचा संदेश" required></textarea>
+<button><span data-mr="ईमेल तयार करा">Open email draft</span></button>
+</form></section>
+<footer>© 2026 <span data-mr="प्रेम अण्णाभाऊ जाधव">Prem Annabhau Jadhao</span></footer>
 
 <script>
-const MY_EMAIL = "prem792007@gmail.com";
-
-const theme = document.getElementById("theme");
-theme.onclick = () => {
-  const dark = document.body.classList.toggle("dark");
-  theme.textContent = dark ? "Light mode" : "Dark mode";
+let mr=false;
+const $=id=>document.getElementById(id);
+$("lang").onclick=()=>{
+  mr=!mr;
+  document.querySelectorAll("[data-mr]").forEach(el=>{el.dataset.en??=el.textContent;el.textContent=mr?el.dataset.mr:el.dataset.en});
+  document.querySelectorAll("[data-ph]").forEach(el=>{el.dataset.pe??=el.placeholder;el.placeholder=mr?el.dataset.ph:el.dataset.pe});
+  $("lang").textContent=mr?"English":"मराठी";
+  document.documentElement.lang=mr?"mr":"en";
 };
-
-document.getElementById("form").onsubmit = e => {
+$("theme").onclick=()=>document.body.classList.toggle("dark");
+$("form").onsubmit=e=>{
   e.preventDefault();
-  const name = document.getElementById("name").value;
-  const message = document.getElementById("message").value;
-  location.href = "mailto:" + MY_EMAIL +
-    "?subject=" + encodeURIComponent("Message from " + name) +
-    "&body=" + encodeURIComponent(message);
+  location.href="mailto:prem792007@gmail.com?subject="+encodeURIComponent("Message from "+$("name").value)+"&body="+encodeURIComponent($("message").value);
 };
-
-document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
